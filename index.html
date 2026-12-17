@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SlideBG | ۳۰۰۰ پس‌زمینه مدرن پاورپوینت</title>
+<meta name="description" content="۳۰۰۰ پس‌زمینه مدرن و زیبای پاورپوینت؛ جستجو کن، پیش‌نمایش بگیر و با کیفیت Full HD یا 4K دانلود کن. رایگان و بدون ثبت‌نام.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<script>
+(function(){try{
+var t=localStorage.getItem('slidebg-theme');
+if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.dataset.theme=t;
+var l=localStorage.getItem('slidebg-lang')||'fa';
+document.documentElement.lang=l;
+document.documentElement.dir=(l==='en'?'ltr':'rtl');
+}catch(e){}})();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><span data-i18n="brand">SlideBG</span><small data-i18n="brandSub">پس‌زمینه‌های پاورپوینت</small></span>
+  </a>
+  <nav class="topnav">
+    <a href="#gallery" data-i18n="navGallery">گالری</a>
+    <a href="#how" data-i18n="navHow">راهنمای استفاده</a>
+    <button class="btn btn-ghost" id="randomBtnTop" type="button" data-i18n="random">🎲 شانسی</button>
+    <button class="btn btn-ghost lang-toggle" id="langToggle" type="button" aria-label="Switch language / تغییر زبان">EN</button>
+    <button class="btn btn-ghost theme-toggle" id="themeToggle" type="button" aria-label="تغییر تم روشن و تیره">🌙</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="badge" data-i18n="badge">✨ ۳۰۰۰ پس‌زمینه آماده ارائه</span>
+      <h1 data-i18n-html="heroTitle">ارائه‌ات رو با یه پس‌زمینه<br><span class="grad-text">تمیز و مدرن</span> شروع کن</h1>
+      <p data-i18n="heroText">از بین ۳۰۰۰ طرح مدرن انتخاب کن، با متن نمونه پیش‌نمایشش رو ببین و با کیفیت Full HD یا 4K دانلودش کن. رایگان، بدون ثبت‌نام، بدون واترمارک.</p>
+      <form class="hero-search" id="heroSearch">
+        <input id="searchInput" type="search" data-i18n-ph="searchPh" placeholder="جستجو: شماره طرح، اسم طرح یا دسته… مثلاً ۱۲۵ یا مینیمال" aria-label="جستجو">
+        <button class="btn btn-primary" type="submit" data-i18n="search">جستجو</button>
+      </form>
+      <div class="hero-stats">
+        <span><strong data-num="3000">۳۰۰۰</strong><span data-i18n="statDesigns">طرح</span></span>
+        <span><strong data-num="25">۲۵</strong><span data-i18n="statLayouts">چیدمان</span></span>
+        <span><strong data-num="60">۶۰</strong><span data-i18n="statPalettes">ترکیب رنگی</span></span>
+        <span><strong>4K</strong><span data-i18n="statQuality">کیفیت دانلود</span></span>
+      </div>
+    </div>
+    <div class="hero-previews" aria-hidden="true">
+      <canvas class="hero-card hc1" width="640" height="360"></canvas>
+      <canvas class="hero-card hc2" width="640" height="360"></canvas>
+      <canvas class="hero-card hc3" width="640" height="360"></canvas>
+    </div>
+  </div>
+</section>
+
+<main id="gallery" class="gallery-wrap">
+  <div class="toolbar">
+    <div class="chips" id="catChips" role="tablist" aria-label="دسته‌بندی"></div>
+    <div class="toolbar-row">
+      <div class="segmented" id="moodSeg" aria-label="روشن یا تیره">
+        <button type="button" data-mood="all" class="active" data-i18n="moodAll">همه</button>
+        <button type="button" data-mood="light" data-i18n="moodLight">روشن</button>
+        <button type="button" data-mood="dark" data-i18n="moodDark">تیره</button>
+      </div>
+      <button class="btn btn-ghost fav-toggle" id="favToggle" type="button" aria-pressed="false" data-i18n="favorites">♥ علاقه‌مندی‌ها</button>
+      <span class="result-count" id="resultCount"></span>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="emptyMsg" hidden data-i18n="empty">چیزی پیدا نشد 😕 یه جستجوی دیگه امتحان کن.</p>
+  <div class="load-more-wrap">
+    <button class="btn btn-primary btn-lg" id="loadMore" type="button">نمایش بیشتر</button>
+  </div>
+</main>
+
+<section id="how" class="how">
+  <h2 data-i18n="howTitle">چطور توی پاورپوینت استفاده کنم؟</h2>
+  <div class="steps">
+    <div class="step"><span class="step-num" data-num="1">۱</span>
+      <h3 data-i18n="step1Title">انتخاب کن</h3>
+      <p data-i18n="step1Text">طرح دلخواهت رو پیدا کن و روش بزن تا پیش‌نمایش بزرگش رو با متن نمونه ببینی.</p></div>
+    <div class="step"><span class="step-num" data-num="2">۲</span>
+      <h3 data-i18n="step2Title">دانلود کن</h3>
+      <p data-i18n="step2Text">با دکمه دانلود، عکس پس‌زمینه با کیفیت Full HD یا 4K روی دستگاهت ذخیره می‌شه.</p></div>
+    <div class="step"><span class="step-num" data-num="3">۳</span>
+      <h3 data-i18n="step3Title">بذار روی اسلاید</h3>
+      <p data-i18n-html="step3Text">توی پاورپوینت: زبانه <b>Design</b> ← <b>Format Background</b> ← گزینه <b>Picture or texture fill</b> ← عکس دانلودشده رو انتخاب کن و <b>Apply to All</b> رو بزن.</p></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p data-i18n="footer1">SlideBG — ۳۰۰۰ پس‌زمینه مدرن پاورپوینت، رایگان برای همه 🎨</p>
+  <p class="footer-sub" data-i18n="footer2">همه طرح‌ها مستقیم توی مرورگر تو ساخته می‌شن؛ برای همین دانلودها همیشه باکیفیت و بدون واترمارکن.</p>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" type="button" aria-label="بستن">✕</button>
+    <div class="modal-preview">
+      <canvas id="modalCanvas" width="1280" height="720"></canvas>
+      <div class="sample-text" id="sampleText">
+        <h3 data-i18n="sampleTitle">عنوان ارائه شما</h3>
+        <p data-i18n="sampleText">این متن نمونه است تا خوانایی پس‌زمینه را بسنجید.</p>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle"></h3>
+          <p class="modal-sub" id="modalSub"></p>
+        </div>
+        <button class="icon-btn fav-btn" id="modalFav" type="button" aria-label="علاقه‌مندی">♥</button>
+      </div>
+      <label class="switch-row">
+        <input type="checkbox" id="sampleToggle" checked>
+        <span data-i18n="sampleToggle">نمایش متن نمونه روی پیش‌نمایش</span>
+      </label>
+      <div class="modal-actions">
+        <button class="btn btn-primary btn-lg" id="dlHd" type="button" data-i18n="dlHd">⬇ دانلود Full HD</button>
+        <button class="btn btn-outline btn-lg" id="dl4k" type="button" data-i18n="dl4k">⬇ دانلود 4K</button>
+      </div>
+      <div class="modal-nav">
+        <button class="btn btn-ghost" id="prevBtn" type="button" data-i18n="prev">→ طرح قبلی</button>
+        <button class="btn btn-ghost" id="nextBtn" type="button" data-i18n="next">طرح بعدی ←</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="designs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
